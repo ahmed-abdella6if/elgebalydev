@@ -11,6 +11,7 @@ const [lat, lng] = contact.geo.split(',').map(Number);
 export const SITE = {
   name: 'ElGebaly Dev',
   nameAr: 'الجبالي ديف',
+  founder: { ar: 'أحمد عبد اللطيف', en: 'Ahmed Abdellatif' } as T,
   ...contact,
   /** A plain pin on the map: coordinates only, so no building or place name shows. */
   map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(contact.geo),
