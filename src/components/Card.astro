@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { KINDS, type Project } from '../data/projects';
+import { shot } from '../data/images';
+import { to, type Lang } from '../data/site';
+interface Props { lang: Lang; p: Project; tag?: 'h2' | 'h3' }
+const { lang, p, tag: H = 'h2' } = Astro.props;
+---
+<a class="card" href={to(lang, `/work/${p.slug}/`)} style={`--tint:${p.tint}`}>
+  <div class="pic"><Image src={shot(p.img, 'd')} alt={lang === 'ar' ? `الصفحة الرئيسية لـ ${p.name}` : `${p.name} homepage`} widths={[420, 640, 960, 1280]} sizes="(min-width:760px) 45vw, 90vw" quality={72} /></div>
+  <H>{p.name}</H>
+  <p>{p.line[lang]}</p>
+  <p>{KINDS[p.kind][lang]}{lang === 'ar' ? '، ' : ', '}{p.sector[lang]}</p>
+</a>

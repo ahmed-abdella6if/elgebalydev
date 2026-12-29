@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'مقالات', path: '/blog/' }];
+---
+<Base lang="ar" arOnly path="/blog/" crumbs={crumbs} title="مقالات عن المواقع والمبيعات لأصحاب البيزنس | الجبالي ديف" desc="مقالات بسيطة لأصحاب البيزنس عن تصميم المواقع والمتاجر الإلكترونية: التكلفة، والفرق بين الأنواع، وليه العميل مبيكملش الطلب.">
+  <PageHead lang="ar" crumbs={crumbs} title="كلام مفيد قبل ما تعمل ويب سايت" lead="لأصحاب البيزنس، من غير تفاصيل برمجة." />
+  <section class="sec"><div class="wrap posts">{posts.map((p) => <a href={`/blog/${p.id}/`}><h2>{p.data.title}</h2><p>{p.data.desc}</p></a>)}</div></section>
+  <Cta lang="ar" />
+</Base>

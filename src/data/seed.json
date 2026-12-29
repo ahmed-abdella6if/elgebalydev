@@ -1,0 +1,804 @@
+{
+  "contact": {
+    "email": "algebalydev@gmail.com",
+    "phone": "+201090843174",
+    "phoneLabel": "0109 084 3174",
+    "whatsapp": "201090843174",
+    "instagram": "https://www.instagram.com/elgebalydev/",
+    "facebook": "https://www.facebook.com/profile.php?id=61592137897675",
+    "street": {
+      "ar": "شارع مصطفى كامل",
+      "en": "Mostafa Kamel St."
+    },
+    "area": {
+      "ar": "سموحة، الإسكندرية",
+      "en": "Smouha, Alexandria, Egypt"
+    },
+    "geo": "31.2157301,29.9403736"
+  },
+  "projects": [
+    {
+      "slug": "lovely-girl",
+      "img": "lovely",
+      "name": "Lovely Girl",
+      "url": "https://lovelygirlclub.com",
+      "kind": "store",
+      "tint": "#F9D3CF",
+      "sector": {
+        "ar": "سكين كير",
+        "en": "Skincare"
+      },
+      "line": {
+        "ar": "متجر سكين كير بشخصية البراند، من أول زرار لآخر الطلب.",
+        "en": "A skincare store that keeps the brand’s personality from first button to final order."
+      },
+      "intro": {
+        "ar": "Lovely Girl براند سكين كير جمهوره بنات. الويب سايت بياخد ألوان البراند وروحه، وبيوصل العميلة للمنتج المناسب من غير لف كتير.",
+        "en": "Lovely Girl is a skincare brand for young women. The store carries the brand’s colours and voice, and gets each customer to the right product without a long search."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "الشراء من غير تسجيل",
+            "en": "Guest checkout"
+          },
+          "d": {
+            "ar": "العميلة بتطلب من غير ما تعمل حساب، فمفيش خطوة زيادة بينها وبين الطلب.",
+            "en": "Customers order without creating an account, so there is one less step before the order."
+          }
+        },
+        {
+          "t": {
+            "ar": "باقات جاهزة",
+            "en": "Ready-made bundles"
+          },
+          "d": {
+            "ar": "الروتين كله في باقة واحدة، بدل ما العميلة تختار كل منتج لوحده.",
+            "en": "A full routine in one pack, instead of picking each product separately."
+          }
+        },
+        {
+          "t": {
+            "ar": "متابعة الطلب",
+            "en": "Order tracking"
+          },
+          "d": {
+            "ar": "صفحة تعرف منها العميلة طلبها وصل لفين من غير ما تسأل.",
+            "en": "A page that tells customers where their order is, without having to ask."
+          }
+        },
+        {
+          "t": {
+            "ar": "لوحة تحكم كاملة",
+            "en": "Full dashboard"
+          },
+          "d": {
+            "ar": "الطلبات والمخزون والكوبونات ومحتوى الصفحة الرئيسية بيتداروا من مكان واحد.",
+            "en": "Orders, stock, coupons and homepage content are managed in one place."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة المنتجات بالفلاتر والبحث",
+        "en": "The shop page with filters and search"
+      },
+      "featured": true
+    },
+    {
+      "slug": "elhawary-pumps",
+      "img": "hawary",
+      "name": "الهواري Elhawary",
+      "url": "https://www.elhawarypumps.com/",
+      "kind": "business",
+      "tint": "#C9DDF0",
+      "sector": {
+        "ar": "مواتير وطلمبات ومعدات ري",
+        "en": "Pumps, motors and irrigation"
+      },
+      "line": {
+        "ar": "ويب سايت شركة بخبرة من 1989، بيوضح الخبرة دي من أول شاشة.",
+        "en": "A corporate site for a company working since 1989, with that history on the first screen."
+      },
+      "intro": {
+        "ar": "الهواري بتورد مواتير وطلمبات ومعدات ري، وعندها مركز صيانة. العميل هنا محتاج يطمن للشركة قبل ما يطلب سعر، فالويب سايت بيبدأ بالخبرة والتوكيلات والضمان.",
+        "en": "Elhawary supplies motors, pumps and irrigation equipment and runs a maintenance centre. Buyers here need to trust the company before asking for a price, so the site leads with experience, distributorships and warranty."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "الثقة في أول شاشة",
+            "en": "Trust on the first screen"
+          },
+          "d": {
+            "ar": "سنة التأسيس والعلامات المعتمدة وضمان الصيانة ظاهرين قبل أي كلام تاني.",
+            "en": "Founding year, authorised brands and the maintenance warranty come before anything else."
+          }
+        },
+        {
+          "t": {
+            "ar": "طلب عرض سعر",
+            "en": "Quote requests"
+          },
+          "d": {
+            "ar": "العميل بيوصل للفريق الفني على واتساب ويطلب سعر أي منتج.",
+            "en": "Buyers reach the technical team on WhatsApp and ask for a price on any product."
+          }
+        },
+        {
+          "t": {
+            "ar": "صفحة لمركز الصيانة",
+            "en": "A page for maintenance"
+          },
+          "d": {
+            "ar": "خدمة الصيانة ليها صفحتها، لأن عميلها غير عميل التوريدات.",
+            "en": "Maintenance has its own page, because its customers differ from supply customers."
+          }
+        },
+        {
+          "t": {
+            "ar": "عربي وإنجليزي",
+            "en": "Arabic and English"
+          },
+          "d": {
+            "ar": "نسختين كاملتين، ولوحة تحكم لتحديث المنتجات والمشروعات.",
+            "en": "Two full versions, with a dashboard to update products and projects."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة المنتجات والعلامات",
+        "en": "Products and brands page"
+      },
+      "featured": true
+    },
+    {
+      "slug": "mfb-business",
+      "img": "mfb",
+      "name": "M.F.B Business Solutions",
+      "url": "https://www.mfbbusiness.com",
+      "kind": "business",
+      "tint": "#E4D8C3",
+      "sector": {
+        "ar": "خدمات لشركات العقارات في أمريكا",
+        "en": "Services for U.S. real estate companies"
+      },
+      "line": {
+        "ar": "ويب سايت B2B هدفه حاجة واحدة: العميل يحجز مكالمة.",
+        "en": "A B2B site with one goal: get the visitor to book a call."
+      },
+      "intro": {
+        "ar": "M.F.B بتقدم خدمات Cold calling وLead generation لشركات عقارات في أمريكا. كل صفحة في الويب سايت بتشرح خدمة وبتوصل لحجز مكالمة 15 دقيقة.",
+        "en": "M.F.B provides cold calling and lead generation to U.S. real estate companies. Every page explains a service and leads to booking a 15-minute call."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "حجز مكالمة",
+            "en": "Call booking"
+          },
+          "d": {
+            "ar": "الزرار الأساسي ثابت في كل صفحة، والعميل عارف المكالمة هتاخد وقت قد إيه.",
+            "en": "The main button stays on every page, and visitors know how long the call takes."
+          }
+        },
+        {
+          "t": {
+            "ar": "صفحة لكل خدمة",
+            "en": "A page per service"
+          },
+          "d": {
+            "ar": "كل خدمة ليها عنوانها ومحتواها، وده بيفيد القارئ وبيفيد جوجل.",
+            "en": "Each service has its own address and content, which helps both readers and Google."
+          }
+        },
+        {
+          "t": {
+            "ar": "إدارة العملاء المحتملين",
+            "en": "Lead management"
+          },
+          "d": {
+            "ar": "الطلبات بتوصل لوحة تحكم فيها بحث وفلاتر وحالة لكل عميل.",
+            "en": "Requests land in a dashboard with search, filters and a status for each lead."
+          }
+        },
+        {
+          "t": {
+            "ar": "محتوى بيتعدل بسهولة",
+            "en": "Easy content updates"
+          },
+          "d": {
+            "ar": "النصوص والباقات والأسئلة بتتغير من لوحة التحكم من غير مبرمج.",
+            "en": "Copy, packages and FAQs change from the dashboard without a developer."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة الخدمات",
+        "en": "Services page"
+      },
+      "featured": true
+    },
+    {
+      "slug": "caesar-architecture",
+      "img": "caesar",
+      "name": "Caesar Architecture",
+      "url": "https://caesararchitecturedev.com",
+      "kind": "business",
+      "tint": "#D9D3C6",
+      "sector": {
+        "ar": "تصميم معماري وتشطيبات",
+        "en": "Architecture and finishing"
+      },
+      "line": {
+        "ar": "مكتب تصميم وتشطيبات، وطلب المعاينة في أول شاشة.",
+        "en": "An architecture and finishing studio, with the site-visit request on the first screen."
+      },
+      "intro": {
+        "ar": "اللي بيدور على مكتب تشطيبات عايز يشوف شغل حقيقي ويعرف الضمان. الويب سايت بيجاوب على الاتنين، وفورم المعاينة قدامه من الأول.",
+        "en": "People choosing a finishing company want to see real work and know the guarantee. The site answers both, with the consultation form visible from the start."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "فورم المعاينة في الأول",
+            "en": "Consultation form first"
+          },
+          "d": {
+            "ar": "العميل بيكتب المساحة والمنطقة والوقت المناسب، والطلب بيتفتح جاهز على واتساب.",
+            "en": "Clients enter area, location and a suitable time, and the request opens ready on WhatsApp."
+          }
+        },
+        {
+          "t": {
+            "ar": "قبل وبعد",
+            "en": "Before and after"
+          },
+          "d": {
+            "ar": "مقارنة حقيقية بين المكان قبل التشطيب وبعده.",
+            "en": "Real comparisons of each space before and after finishing."
+          }
+        },
+        {
+          "t": {
+            "ar": "فيديوهات من الموقع وتصميمات 3D",
+            "en": "Site videos and 3D designs"
+          },
+          "d": {
+            "ar": "صفحة أعمال متقسمة، فالعميل يشوف اللي يهمه على طول.",
+            "en": "A work page split by type, so clients go straight to what matters to them."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة الأعمال",
+        "en": "The work page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "lookr",
+      "img": "lookr",
+      "name": "LOOKR",
+      "url": "https://www.joinlookr.com/",
+      "kind": "platform",
+      "tint": "#E9E1D3",
+      "sector": {
+        "ar": "منصة براندات ملابس",
+        "en": "Fashion marketplace"
+      },
+      "line": {
+        "ar": "منصة بتجمع براندات ملابس، وبتساعد العميل يكمل الأوتفيت.",
+        "en": "A marketplace for fashion brands that helps shoppers complete the outfit."
+      },
+      "intro": {
+        "ar": "LOOKR مكان واحد لبراندات ملابس مستقلة. الشكل قريب من مجلات الموضة، والفكرة الأساسية إن كل قطعة بيتقترح معاها اللي يليق عليها.",
+        "en": "LOOKR is one home for independent fashion brands. It looks like a fashion magazine, and its core idea is that every piece comes with a suggested match."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "اقتراح الأوتفيت",
+            "en": "Outfit matching"
+          },
+          "d": {
+            "ar": "العميل بيختار قطعة، والمنصة بتقترح اللي يليق معاها في اللون والستايل.",
+            "en": "Pick one piece, and the platform suggests what goes with it by colour and style."
+          }
+        },
+        {
+          "t": {
+            "ar": "الطلب من البراند مباشرة",
+            "en": "Order straight from the brand"
+          },
+          "d": {
+            "ar": "كل براند بيأكد طلبه مع العميل على واتساب.",
+            "en": "Each brand confirms its own orders with the customer on WhatsApp."
+          }
+        },
+        {
+          "t": {
+            "ar": "انضمام البراندات",
+            "en": "Brand applications"
+          },
+          "d": {
+            "ar": "صفحة مخصوصة للبراندات اللي عايزة تعرض على المنصة.",
+            "en": "A dedicated page for brands that want to sell on the platform."
+          }
+        }
+      ],
+      "featured": false
+    },
+    {
+      "slug": "dalaa-beauty",
+      "img": "dalaa",
+      "name": "Dalaa Beauty",
+      "url": "https://www.dalaabeautyeg.com/",
+      "kind": "store",
+      "tint": "#EBD3CF",
+      "sector": {
+        "ar": "حمام مغربي وعناية طبيعية",
+        "en": "Moroccan bath and natural care"
+      },
+      "line": {
+        "ar": "متجر حمام مغربي بيبيع الطقس كله، مش المنتج بس.",
+        "en": "A Moroccan bath store that sells the whole ritual, not just a product."
+      },
+      "intro": {
+        "ar": "Dalaa Beauty بتبيع منتجات الحمام المغربي. الويب سايت بيشرح الاستخدام خطوة بخطوة، وبيطمن العميلة إن طلبها هيتأكد معاها قبل الشحن.",
+        "en": "Dalaa Beauty sells Moroccan bath products. The store explains how to use them step by step, and reassures customers that every order is confirmed with them first."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "تأكيد الطلب بالواتساب أو مكالمة",
+            "en": "Orders confirmed by WhatsApp or call"
+          },
+          "d": {
+            "ar": "مكتوبة في أول سطر في الصفحة، لأنها أول سؤال في بال العميلة.",
+            "en": "Stated in the first line of the page, because it is the first question customers have."
+          }
+        },
+        {
+          "t": {
+            "ar": "صفحة لطقوس الحمام المغربي",
+            "en": "A Moroccan bath guide"
+          },
+          "d": {
+            "ar": "اللي أول مرة تجرب بتعرف تبدأ منين.",
+            "en": "First-time customers know where to start."
+          }
+        },
+        {
+          "t": {
+            "ar": "الشحن حسب المحافظة",
+            "en": "Shipping by governorate"
+          },
+          "d": {
+            "ar": "تكلفة الشحن محسوبة لكل محافظة في مصر.",
+            "en": "Shipping cost is set for each governorate in Egypt."
+          }
+        },
+        {
+          "t": {
+            "ar": "باقات ولوحة تحكم",
+            "en": "Packages and dashboard"
+          },
+          "d": {
+            "ar": "المنتجات والباقات والطلبات بتتدار من مكان واحد.",
+            "en": "Products, packages and orders are managed in one place."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة المتجر",
+        "en": "The shop page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "mk-coffee-nuts",
+      "img": "mk",
+      "name": "MK Coffee & Nuts",
+      "url": "https://www.mkcoffeeandnuts.com/",
+      "kind": "store",
+      "tint": "#EADBC0",
+      "sector": {
+        "ar": "قهوة ومكسرات وعسل",
+        "en": "Coffee, nuts and honey"
+      },
+      "line": {
+        "ar": "متجر قهوة ومكسرات بيبيع بالوزن وبالبوكس.",
+        "en": "A coffee and nuts store that sells by weight and by box."
+      },
+      "intro": {
+        "ar": "منتجات MK بتتباع بأوزان مختلفة، غير بوكسات الهدايا والعروض. الويب سايت بيخلي الاختيار سهل، والدفع عند الاستلام واضح من أول سطر.",
+        "en": "MK’s products sell in different weights, alongside gift boxes and offers. The store keeps the choice simple and makes cash on delivery clear from the first line."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "البيع بالوزن",
+            "en": "Sold by weight"
+          },
+          "d": {
+            "ar": "العميل بيختار الوزن والسعر بيتحسب معاه.",
+            "en": "Customers choose a weight and the price follows."
+          }
+        },
+        {
+          "t": {
+            "ar": "عروض التوفير",
+            "en": "Saver offers"
+          },
+          "d": {
+            "ar": "باقات بتوضح السعر قبل وبعد وقيمة التوفير.",
+            "en": "Bundles show the price before and after, and how much is saved."
+          }
+        },
+        {
+          "t": {
+            "ar": "بوكسات هدايا",
+            "en": "Gift boxes"
+          },
+          "d": {
+            "ar": "قسم لوحده للي بيشتري هدية.",
+            "en": "A separate section for people buying a gift."
+          }
+        },
+        {
+          "t": {
+            "ar": "الطلبات على واتساب",
+            "en": "WhatsApp order messages"
+          },
+          "d": {
+            "ar": "لوحة تحكم بتسهل مراسلة العميل بتفاصيل طلبه.",
+            "en": "A dashboard that makes it easy to message customers about their order."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة كل المنتجات",
+        "en": "All products page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "dealox",
+      "img": "dealox",
+      "name": "dealox",
+      "url": "https://www.dealoxeg.com/",
+      "kind": "platform",
+      "tint": "#D6DBEA",
+      "sector": {
+        "ar": "منصة عروض وخصومات",
+        "en": "Deals platform"
+      },
+      "line": {
+        "ar": "منصة بتجمع خصومات البراندات وتوديك لصفحة الشراء.",
+        "en": "A platform that gathers brand discounts and sends you to the purchase page."
+      },
+      "intro": {
+        "ar": "dealox بتجمع عروض براندات كتير في مكان واحد. العميل بيقارن السعر قبل وبعد الخصم، وبعدين بيكمل الشراء من عند البراند نفسه.",
+        "en": "dealox gathers offers from many brands. Shoppers compare the price before and after the discount, then buy from the brand itself."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "فلترة بنسبة الخصم",
+            "en": "Filter by discount"
+          },
+          "d": {
+            "ar": "العميل يقدر يشوف خصم 50% وأكتر بس، أو براند معين.",
+            "en": "Shoppers can see only 50% and above, or a single brand."
+          }
+        },
+        {
+          "t": {
+            "ar": "السعر قبل وبعد",
+            "en": "Before and after price"
+          },
+          "d": {
+            "ar": "ظاهرين على كارت المنتج من غير ما تفتحه.",
+            "en": "Both show on the product card without opening it."
+          }
+        },
+        {
+          "t": {
+            "ar": "إحصائيات في لوحة التحكم",
+            "en": "Dashboard statistics"
+          },
+          "d": {
+            "ar": "المشاهدات والضغطات على كل عرض، عشان تعرف إيه اللي شغال.",
+            "en": "Views and clicks for each deal, so the owner knows what works."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة كل العروض",
+        "en": "All deals page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "queen-egypt",
+      "img": "queen",
+      "name": "Queen Egypt",
+      "url": "https://www.queenegyptelbanna.com/en",
+      "kind": "store",
+      "tint": "#CFDFE6",
+      "sector": {
+        "ar": "أدوات مطبخ",
+        "en": "Cookware"
+      },
+      "line": {
+        "ar": "متجر أدوات مطبخ متقسم بالخامة، زي ما العميل بيدور.",
+        "en": "A cookware store organised by material, the way customers search."
+      },
+      "intro": {
+        "ar": "اللي بيشتري حلل بيسأل الأول: جرانيت ولا ستانلس؟ فالويب سايت متقسم بالخامة، وكل قسم فيه الأطقم وأسعارها.",
+        "en": "Cookware buyers start with one question: granite or stainless? So the store is organised by material, with sets and prices in each section."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "أقسام بالخامة",
+            "en": "Sections by material"
+          },
+          "d": {
+            "ar": "ستانلس وجرانيت وتيفال وسيراميك، كل واحد في صفحة.",
+            "en": "Stainless, granite, Tefal and ceramic each have a page."
+          }
+        },
+        {
+          "t": {
+            "ar": "فلتر بالسعر",
+            "en": "Price filter"
+          },
+          "d": {
+            "ar": "العميل بيحدد ميزانيته ويشوف اللي يناسبها.",
+            "en": "Customers set a budget and see what fits."
+          }
+        },
+        {
+          "t": {
+            "ar": "عربي وإنجليزي",
+            "en": "Arabic and English"
+          },
+          "d": {
+            "ar": "نفس المتجر كامل باللغتين.",
+            "en": "The same full store in both languages."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة المتجر",
+        "en": "The shop page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "bloom-de-nour",
+      "img": "bloom",
+      "name": "Bloom de Nour",
+      "url": "https://bloomdenour.vercel.app/",
+      "kind": "store",
+      "tint": "#F6CFD3",
+      "sector": {
+        "ar": "عطور نسائية",
+        "en": "Women’s perfumes"
+      },
+      "line": {
+        "ar": "متجر عطور هادي وبسيط، والاختيار فيه بيبدأ بالحجم.",
+        "en": "A calm perfume store where the choice starts with size."
+      },
+      "intro": {
+        "ar": "Bloom de Nour بتبيع عطور نسائية. الرسمة والألوان معمولين للبراند، والعميلة بتختار بين الحجم الكامل وحجم السفر من أول الصفحة.",
+        "en": "Bloom de Nour sells women’s perfumes. The illustration and colours were made for the brand, and customers choose between full and travel size right away."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "الاختيار بالحجم",
+            "en": "Choose by size"
+          },
+          "d": {
+            "ar": "حجم السفر والحجم الكامل قسمين واضحين.",
+            "en": "Travel size and full size are two clear sections."
+          }
+        },
+        {
+          "t": {
+            "ar": "باقات عطور",
+            "en": "Perfume bundles"
+          },
+          "d": {
+            "ar": "العميلة تشتري أكتر من عطر في طلب واحد.",
+            "en": "Customers buy more than one perfume in a single order."
+          }
+        },
+        {
+          "t": {
+            "ar": "حساب السعر على السيرفر",
+            "en": "Server-side pricing"
+          },
+          "d": {
+            "ar": "الأسعار والخصومات والمخزون بيتراجعوا قبل تأكيد أي طلب.",
+            "en": "Prices, discounts and stock are checked before any order is confirmed."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة كل العطور",
+        "en": "All perfumes page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "ots-kuwait",
+      "img": "ots",
+      "name": "OTS Kuwait",
+      "url": "https://www.otskuwait.com/",
+      "kind": "store",
+      "tint": "#E3E1DC",
+      "sector": {
+        "ar": "ملابس، الكويت",
+        "en": "Clothing, Kuwait"
+      },
+      "line": {
+        "ar": "متجر ملابس للسوق الكويتي بالدينار.",
+        "en": "A clothing store for the Kuwaiti market, priced in dinars."
+      },
+      "intro": {
+        "ar": "OTS بتبيع بناطيل وملابس داخلية في الكويت. المتجر متقسم للعيلة كلها، والأسعار بالدينار الكويتي.",
+        "en": "OTS sells trousers and basic wear in Kuwait. The store covers the whole family, with prices in Kuwaiti dinars."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "أقسام للعيلة",
+            "en": "Sections for the family"
+          },
+          "d": {
+            "ar": "رجالي ونسائي وأولاد وبنات، والوصول لأي قسم من القايمة.",
+            "en": "Men, women, boys and girls, each one tap away in the menu."
+          }
+        },
+        {
+          "t": {
+            "ar": "الألوان على الكارت",
+            "en": "Colours on the card"
+          },
+          "d": {
+            "ar": "العميل بيشوف الألوان المتاحة قبل ما يفتح المنتج.",
+            "en": "Shoppers see available colours before opening the product."
+          }
+        },
+        {
+          "t": {
+            "ar": "قسم للتخفيضات",
+            "en": "A sale section"
+          },
+          "d": {
+            "ar": "السعر قبل وبعد الخصم، وكل العروض في صفحة واحدة.",
+            "en": "Before and after prices, with all offers on one page."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "صفحة قسم الجينز",
+        "en": "The jeans category page"
+      },
+      "featured": false
+    },
+    {
+      "slug": "millers-infinity",
+      "img": "millers",
+      "name": "Millers Infinity",
+      "url": "https://www.millersinfinity.com",
+      "kind": "landing",
+      "tint": "#E3DCD9",
+      "sector": {
+        "ar": "استشارات عقارية",
+        "en": "Real estate consulting"
+      },
+      "line": {
+        "ar": "Landing page لعقارات فاخرة، والفورم جنب العنوان.",
+        "en": "A luxury real estate landing page with the form beside the headline."
+      },
+      "intro": {
+        "ar": "Millers Infinity بتقدم استشارات عقارية في مصر. الصفحة بتاخد بيانات المهتم وهدفه من الشراء، فالفريق يكلمه وهو عارف بيدور على إيه.",
+        "en": "Millers Infinity offers real estate consulting in Egypt. The page collects each visitor’s details and goal, so the team calls already knowing what they want."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "الفورم في أول شاشة",
+            "en": "Form on the first screen"
+          },
+          "d": {
+            "ar": "المهتم بيسيب بياناته من غير ما ينزل في الصفحة.",
+            "en": "Interested visitors leave their details without scrolling."
+          }
+        },
+        {
+          "t": {
+            "ar": "سؤال عن الهدف",
+            "en": "Asking for the goal"
+          },
+          "d": {
+            "ar": "استثمار ولا سكن ولا بيت مصيف، قبل أول مكالمة.",
+            "en": "Investment, residence or holiday home, known before the first call."
+          }
+        },
+        {
+          "t": {
+            "ar": "عربي وإنجليزي",
+            "en": "Arabic and English"
+          },
+          "d": {
+            "ar": "الصفحة بتخاطب المشتري جوه مصر وبراها.",
+            "en": "The page speaks to buyers inside and outside Egypt."
+          }
+        }
+      ],
+      "inner": {
+        "ar": "قسم التخصصات",
+        "en": "Specialisations section"
+      },
+      "featured": false
+    },
+    {
+      "slug": "aldab3-marketing",
+      "img": "aldab3",
+      "name": "Aldab3 Marketing Agency",
+      "url": "https://www.aldab3marketingagency.com/",
+      "kind": "platform",
+      "tint": "#F6E3A8",
+      "sector": {
+        "ar": "وكالة تسويق",
+        "en": "Marketing agency"
+      },
+      "line": {
+        "ar": "العميل بيكتب رقمه، ويشوف إعلانه وصل لفين.",
+        "en": "Clients enter their number and see how their ad is going."
+      },
+      "intro": {
+        "ar": "بدل ما عميل الوكالة يسأل كل شوية عن إعلانه، بيدخل برقم التليفون اللي اتفق بيه ويتابع بنفسه.",
+        "en": "Instead of asking the agency about their ad again and again, clients enter the phone number they agreed with and follow it themselves."
+      },
+      "points": [
+        {
+          "t": {
+            "ar": "دخول بخطوة واحدة",
+            "en": "One-step access"
+          },
+          "d": {
+            "ar": "خانة واحدة وزرار واحد، من غير حساب ولا باسورد.",
+            "en": "One field and one button, with no account or password."
+          }
+        },
+        {
+          "t": {
+            "ar": "شخصية البراند",
+            "en": "Brand character"
+          },
+          "d": {
+            "ar": "الشخصية المرسومة وألوان الوكالة موجودين في أبسط صفحة.",
+            "en": "The illustrated character and agency colours appear on even the simplest page."
+          }
+        },
+        {
+          "t": {
+            "ar": "معمولة للموبايل",
+            "en": "Made for mobile"
+          },
+          "d": {
+            "ar": "الصفحة كلها في شاشة واحدة.",
+            "en": "The whole page fits on one screen."
+          }
+        }
+      ],
+      "featured": false
+    }
+  ]
+}

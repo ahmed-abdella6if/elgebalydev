@@ -1,0 +1,15 @@
+---
+import { to, type Lang } from '../data/site';
+interface Props { lang: Lang; title: string; lead?: string; crumbs: { name: string; path: string }[] }
+const { lang, title, lead, crumbs } = Astro.props;
+---
+<header class="phead on-ink">
+  <div class="wrap">
+    <nav aria-label={lang === 'ar' ? 'مكانك في الموقع' : 'Breadcrumb'}><ol class="crumbs">
+      {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={to(lang, c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+    </ol></nav>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</header>

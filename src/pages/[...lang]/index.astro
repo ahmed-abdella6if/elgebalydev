@@ -1,0 +1,137 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import { projectsFor } from '../../data/projects';
+import firstScreen from '../../assets/work/dalaa-m.webp';
+import { SERVICES, STEPS, FAQS } from '../../data/services';
+import { shot } from '../../data/images';
+import { UI, langPaths, to, type Lang } from '../../data/site';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang };
+const ar = lang === 'ar'; const t = UI[lang];
+const PROJECTS = projectsFor(lang);
+const index = PROJECTS.slice(0, 13);
+const screens = await Promise.all(index.map(async (p) => {
+  const src = shot(p.img, 'd');
+  const [a, b] = await Promise.all([getImage({ src, width: 900, quality: 74 }), getImage({ src, width: 1440, quality: 74 })]);
+  return { src: a.src, srcset: `${a.src} 900w, ${b.src} 1440w` };
+}));
+const marked = PROJECTS.filter((p) => p.featured);
+const featured = (marked.length ? marked : PROJECTS).slice(0, 3);
+const pins = [
+  { y: 2.2, t: ar ? 'جاوب على السؤال قبل ما يتسأل' : 'Answer the question before it is asked', d: ar ? 'الشحن لكل المحافظات وتأكيد الطلب مكتوبين في أول سطر. دي أول حاجة بتقلق أي حد بيشتري أونلاين.' : 'Shipping everywhere in Egypt and order confirmation are in the very first line. These are the first worries of anyone buying online.' },
+  { y: 64, t: ar ? 'قول بتبيع إيه بسرعة' : 'Say what you sell, fast', d: ar ? 'العنوان بيمسك الإحساس، والسطر اللي تحته بيسمي المنتجات بالاسم. العميل بيعرف إنه في المكان الصح.' : 'The headline sets the feeling, and the line below names the products. Customers know they are in the right place.' },
+  { y: 84.6, t: ar ? 'خلي الخطوة الجاية واضحة' : 'Make the next step obvious', d: ar ? 'زرار واحد أساسي بعرض الشاشة وسهل توصله بصباعك. الزرار التاني أهدى، للي لسه بيتعرف على المنتج.' : 'One main button, full width and easy to reach with a thumb. The second is quieter, for people still getting to know the product.' },
+];
+const sep = ar ? '، ' : ', ';
+---
+<Base lang={lang} path="/"
+  title={ar ? 'تصميم مواقع ومتاجر إلكترونية في الإسكندرية | الجبالي ديف' : 'Website & E-commerce Design in Alexandria, Egypt | ElGebaly Dev'}
+  desc={ar ? 'الجبالي ديف بتصمم وتبرمج مواقع شركات ومتاجر إلكترونية وLanding pages في الإسكندرية ولكل مصر. شوف مشاريع حقيقية شغالة واطلب عرض سعر.' : 'ElGebaly Dev designs and builds business websites, online stores and landing pages in Alexandria and across Egypt. See live projects and request a quote.'}
+  schema={[{ '@type': 'FAQPage', mainEntity: FAQS.map((x) => ({ '@type': 'Question', name: x.q[lang], acceptedAnswer: { '@type': 'Answer', text: x.a[lang] } })) }]}>
+
+  <section class="hero on-ink">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 class="h1">{ar ? 'ويب سايت يخلي عميلك يثق فيك ويشتري منك' : 'A website that makes customers trust you and buy'}</h1>
+        <div>
+          <p class="lead">{ar ? 'الجبالي ديف بتصمم وتبرمج مواقع شركات ومتاجر إلكترونية لأصحاب البيزنس، من الإسكندرية لكل مصر وبره مصر.' : 'ElGebaly Dev designs and builds business websites and online stores, from Alexandria for clients across Egypt and abroad.'}</p>
+          <div class="btns"><a class="btn" href="#quote">{t.quote}</a><a class="btn ghost" href={to(lang, '/work/')}>{t.allWork}</a></div>
+        </div>
+      </div>
+      <div class="stage">
+        <nav class="index" aria-label={t.work}>
+          {index.map((p, i) => <a href={to(lang, `/work/${p.slug}/`)} class:list={{ on: i === 0 }}><bdi>{p.name}</bdi></a>)}
+        </nav>
+        <div class="screen">
+          {index.map((p, i) => i === 0
+            ? <img class="on" src={screens[i].src} srcset={screens[i].srcset} sizes="(min-width:1360px) 880px, 66vw" alt={ar ? `الصفحة الرئيسية لـ ${p.name}` : `${p.name} homepage`} fetchpriority="high" width="1440" height="900" />
+            : <img data-src={screens[i].src} data-srcset={screens[i].srcset} sizes="(min-width:1360px) 880px, 66vw" alt="" width="1440" height="900" />)}
+        </div>
+      </div>
+      <div class="phones">
+        {index.map((p, i) => <a href={to(lang, `/work/${p.slug}/`)}><Image src={shot(p.img, 'm')} alt={ar ? `${p.name} على الموبايل` : `${p.name} on mobile`} widths={[270, 540]} sizes="62vw" quality={70} loading={i < 2 ? 'eager' : 'lazy'} /><bdi>{p.name}</bdi></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2">{ar ? 'شغل حقيقي، افتحه وجربه بنفسك' : 'Real work you can open and try'}</h2>
+        <p class="lead">{ar ? 'دي مختارات من شغلنا، وشغالة أونلاين دلوقتي. ادخل على أي واحد من موبايلك وشوف التجربة زي ما العميل بيشوفها.' : 'A selection of our work, live right now. Open any of them on your phone and see it the way a customer does.'}</p>
+      </div>
+      {featured.map((p) => <article class="feat" style={`--tint:${p.tint}`}>
+        <div class="duo">
+          <Image class="d" src={shot(p.img, 'd')} alt={ar ? `الصفحة الرئيسية لـ ${p.name}` : `${p.name} homepage`} widths={[480, 800, 1200]} sizes="(min-width:960px) 55vw, 88vw" quality={74} />
+          <Image class="m" src={shot(p.img, 'm')} alt={ar ? `${p.name} على الموبايل` : `${p.name} on mobile`} widths={[160, 320]} sizes="(min-width:960px) 12vw, 19vw" quality={74} />
+        </div>
+        <div class="feat-txt">
+          <h3 class="h2" style="font-size:clamp(1.6rem,2.5vw,2.2rem)">{p.name}</h3>
+          <p class="muted">{p.line[lang]}</p>
+          <ul class="facts">{p.points.slice(0, 3).map((x) => <li><strong>{x.t[lang]}</strong><span>{x.d[lang]}</span></li>)}</ul>
+          <a class="link" href={to(lang, `/work/${p.slug}/`)}>{t.details}<span class="sr">{` ${p.name}`}</span><Arrow /></a>
+        </div>
+      </article>)}
+      <div style="margin-block-start:clamp(56px,7vw,96px)"><a class="btn ghost" href={to(lang, '/work/')}>{t.allWork}</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{ar ? 'بنعمل إيه' : 'What we build'}</h2></div>
+      <div class="svc">
+        {SERVICES.map((s) => <a href={to(lang, `/services/${s.slug}/`)}><h3>{s.name[lang]}</h3><p class="muted">{s.short[lang]}</p><span class="link">{t.more}<Arrow /></span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-ink">
+    <div class="wrap anno">
+      <div>
+        <h2 class="h2">{ar ? 'العميل بيقرر من أول شاشة' : 'Customers decide on the first screen'}</h2>
+        <p class="lead" style="margin-block-start:18px">{ar ? 'الشكل الحلو مهم، بس البساطة أهم. دي أول شاشة من متجر Dalaa Beauty، وكل حاجة فيها ليها سبب.' : 'Good looks matter, but simplicity matters more. This is the first screen of the Dalaa Beauty store, and everything on it has a reason.'}</p>
+        <ol>{pins.map((x, i) => <li><b aria-hidden="true">{i + 1}</b><div><h3 class="h3">{x.t}</h3><p class="muted">{x.d}</p></div></li>)}</ol>
+      </div>
+      <div class="anno-phone">
+        <Image src={firstScreen} alt={ar ? 'أول شاشة من متجر Dalaa Beauty على الموبايل' : 'First screen of the Dalaa Beauty store on mobile'} widths={[360, 720]} sizes="360px" quality={78} />
+        {pins.map((x, i) => <span class="pin" style={`top:${x.y}%`} aria-hidden="true">{i + 1}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{ar ? 'من أول مكالمة لحد الإطلاق' : 'From first call to launch'}</h2></div>
+      <ol class="steps">{STEPS.map((s) => <li><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="stick"><h2 class="h2">{ar ? 'أسئلة بتتسأل كتير' : 'Common questions'}</h2></div>
+      <Faq lang={lang} items={FAQS} />
+    </div>
+  </section>
+
+  <Contact lang={lang} />
+</Base>
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.index a')];
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('.screen img')];
+  const load = (img: HTMLImageElement) => { if (img.dataset.src) { img.srcset = img.dataset.srcset!; img.src = img.dataset.src; delete img.dataset.src; } };
+  let current = 0;
+  const show = async (i: number) => {
+    current = i; load(imgs[i]);
+    links.forEach((l, n) => l.classList.toggle('on', n === i));
+    await imgs[i].decode().catch(() => {});
+    if (current === i) imgs.forEach((m, n) => m.classList.toggle('on', n === i));
+  };
+  links.forEach((l, i) => { l.addEventListener('pointerenter', () => show(i)); l.addEventListener('focus', () => show(i)); });
+  // Fetch the rest only when someone reaches for the list, so the first load stays light.
+  document.querySelector('.index')?.addEventListener('pointerenter', () => imgs.forEach(load), { once: true });
+</script>

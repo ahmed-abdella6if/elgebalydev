@@ -1,0 +1,6 @@
+---
+import type { Lang, T } from '../data/site';
+interface Props { lang: Lang; items: { q: T; a: T }[] }
+const { lang, items } = Astro.props;
+---
+<div class="faq">{items.map((x) => <details><summary>{x.q[lang]}</summary><p>{x.a[lang]}</p></details>)}</div>

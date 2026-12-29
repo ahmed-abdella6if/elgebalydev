@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Arrow from '../../../components/Arrow.astro';
+import Cta from '../../../components/Cta.astro';
+import { SERVICES } from '../../../data/services';
+import { UI, langPaths, to, type Lang } from '../../../data/site';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang }; const ar = lang === 'ar'; const t = UI[lang];
+const crumbs = [{ name: t.home, path: '/' }, { name: t.services, path: '/services/' }];
+---
+<Base lang={lang} path="/services/" crumbs={crumbs}
+  title={ar ? 'خدمات تصميم وبرمجة المواقع في مصر | الجبالي ديف' : 'Web Design and Development Services in Egypt | ElGebaly Dev'}
+  desc={ar ? 'خدمات الجبالي ديف: تصميم متجر إلكتروني، موقع شركة، Landing page للإعلانات، وتجديد وصيانة المواقع. اعرف المناسب لبيزنسك.' : 'ElGebaly Dev services: online stores, business websites, landing pages for ads, and website redesign and care. Find what fits your business.'}>
+  <PageHead lang={lang} crumbs={crumbs} title={ar ? 'محتاج ويب سايت من أنهي نوع؟' : 'Which kind of website do you need?'} lead={ar ? 'كل بيزنس ليه احتياج مختلف. شوف الأقرب ليك، ولو مش متأكد كلمنا ونرشحلك.' : 'Every business needs something different. See what is closest to yours, and message us if you are not sure.'} />
+  <section class="sec"><div class="wrap"><ul class="rows">
+    {SERVICES.map((s) => <li><h2 class="h2" style="font-size:clamp(1.5rem,2.6vw,2.15rem)">{s.name[lang]}</h2><div><p>{s.short[lang]}</p><p style="margin-block:14px 8px">{s.fit[lang]}</p><a class="link" href={to(lang, `/services/${s.slug}/`)}>{t.more}<span class="sr"> {s.name[lang]}</span><Arrow /></a></div></li>)}
+  </ul></div></section>
+  <Cta lang={lang} />
+</Base>
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>

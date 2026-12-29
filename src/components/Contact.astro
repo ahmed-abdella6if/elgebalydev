@@ -1,0 +1,38 @@
+---
+import { SITE, UI, wa, type Lang } from '../data/site';
+import { SERVICES } from '../data/services';
+import WaIcon from './WaIcon.astro';
+interface Props { lang: Lang; tag?: 'h1' | 'h2' }
+const { lang, tag: H = 'h2' } = Astro.props;
+const ar = lang === 'ar'; const t = UI[lang];
+---
+<section class="sec on-ink" id="quote">
+  <div class="wrap contact">
+    <div>
+      <H class="h2">{ar ? 'اطلب عرض سعر لويب سايتك' : 'Request a quote for your website'}</H>
+      <p class="lead" style="margin-block:18px 28px">{ar ? 'احكيلنا بتبيع إيه ومحتاج إيه، وهنرد عليك بعرض سعر مكتوب وواضح.' : 'Tell us what you sell and what you need, and we will reply with a clear written quote.'}</p>
+      <a class="btn" href={wa(t.waHello)} target="_blank" rel="noopener"><WaIcon />{t.whatsapp}</a>
+      <dl>
+        <div><dt>{ar ? 'التليفون' : 'Phone'}</dt><dd><a href={`tel:${SITE.phone}`}><bdi dir="ltr">{SITE.phoneLabel}</bdi></a></dd></div>
+        <div><dt>{ar ? 'الإيميل' : 'Email'}</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt>{ar ? 'العنوان' : 'Address'}</dt><dd><a href={SITE.map} target="_blank" rel="noopener">{SITE.street[lang]}{ar ? '، ' : ', '}{SITE.area[lang]}</a><br /><a href={SITE.map} target="_blank" rel="noopener"><bdi dir="ltr">{SITE.geoLabel}</bdi></a></dd></div>
+      </dl>
+    </div>
+    <form class="form" action={`https://wa.me/${SITE.whatsapp}`} method="get" target="_blank" data-lang={lang}>
+      <label>{ar ? 'اسمك' : 'Your name'}<input data-f={ar ? 'الاسم' : 'Name'} autocomplete="name" required /></label>
+      <label>{ar ? 'اسم البيزنس' : 'Business name'}<input data-f={ar ? 'البيزنس' : 'Business'} autocomplete="organization" /></label>
+      <label>{ar ? 'محتاج إيه؟' : 'What do you need?'}<select data-f={ar ? 'المطلوب' : 'Needs'}>{SERVICES.map((s) => <option>{s.name[lang]}</option>)}<option>{ar ? 'لسه مش متأكد' : 'Not sure yet'}</option></select></label>
+      <label>{ar ? 'تفاصيل أكتر' : 'More details'}<textarea name="text" data-f={ar ? 'التفاصيل' : 'Details'} required placeholder={ar ? 'بتبيع إيه، وعندك ويب سايت حاليًا ولا لأ' : 'What you sell, and whether you have a website now'}></textarea></label>
+      <button class="btn" type="submit"><WaIcon />{ar ? 'ابعت الطلب على واتساب' : 'Send on WhatsApp'}</button>
+      <small>{ar ? 'هيفتح واتساب والرسالة مكتوبة جاهزة، وإنت بتبعتها. مش بنحفظ بياناتك على الويب سايت.' : 'WhatsApp opens with your message ready to send. We don’t store your details on this website.'}</small>
+    </form>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-lang]').forEach((form) => form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lines = [...form.querySelectorAll<HTMLInputElement>('[data-f]')].filter((f) => f.value.trim()).map((f) => `${f.dataset.f}: ${f.value.trim()}`);
+    const hello = form.dataset.lang === 'ar' ? 'أهلًا الجبالي ديف، عايز عرض سعر لويب سايت.' : 'Hello ElGebaly Dev, I would like a quote for a website.';
+    window.open(`${form.action}?text=${encodeURIComponent([hello, ...lines].join('\n'))}`, '_blank', 'noopener');
+  }));
+</script>

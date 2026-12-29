@@ -1,0 +1,19 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { SERVICES } from '../../data/services';
+export const getStaticPaths = async () => (await getCollection('blog')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+const { p } = Astro.props as { p: CollectionEntry<'blog'> };
+const { Content } = await render(p);
+const path = `/blog/${p.id}/`; const abs = (x: string) => new URL(x, Astro.site).href;
+const crumbs = [{ name: 'الرئيسية', path: '/' }, { name: 'مقالات', path: '/blog/' }, { name: p.data.title, path }];
+const s = SERVICES.find((x) => x.slug === p.data.service)!;
+---
+<Base lang="ar" arOnly path={path} type="article" crumbs={crumbs} title={p.data.seoTitle} desc={p.data.desc}
+  schema={[{ '@type': 'Article', headline: p.data.title, description: p.data.desc, inLanguage: 'ar', datePublished: p.data.date.toISOString(), image: abs('/og.png'), mainEntityOfPage: abs(path), author: { '@id': abs('/#business') }, publisher: { '@id': abs('/#business') } }]}>
+  <PageHead lang="ar" crumbs={crumbs} title={p.data.title}><p class="muted"><time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p></PageHead>
+  <article class="sec white"><div class="wrap"><div class="prose"><Content /><p>لو ده قريب من اللي محتاجه، شوف <a href={`/services/${s.slug}/`}>تفاصيل خدمة {s.name.ar}</a>.</p></div></div></article>
+  <Cta lang="ar" />
+</Base>

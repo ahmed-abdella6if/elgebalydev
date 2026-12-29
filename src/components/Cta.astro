@@ -1,0 +1,10 @@
+---
+import { UI, to, wa, type Lang } from '../data/site';
+import WaIcon from './WaIcon.astro';
+const { lang } = Astro.props as { lang: Lang }; const t = UI[lang];
+---
+<section class="sec on-ink cta"><div class="wrap">
+  <h2 class="h2">{lang === 'ar' ? 'عندك بيزنس محتاج ويب سايت؟' : 'Does your business need a website?'}</h2>
+  <p class="lead">{lang === 'ar' ? 'ابعتلنا فكرة عن شغلك، وهنرد عليك بعرض سعر مكتوب باللي هيتعمل بالظبط.' : 'Tell us about your work, and we will reply with a written quote that says exactly what is included.'}</p>
+  <div class="btns"><a class="btn" href={wa(t.waHello)} target="_blank" rel="noopener"><WaIcon />{t.whatsapp}</a><a class="btn ghost" href={to(lang, '/contact/')}>{t.quote}</a></div>
+</div></section>

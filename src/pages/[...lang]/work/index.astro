@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Card from '../../../components/Card.astro';
+import Cta from '../../../components/Cta.astro';
+import { projectsFor } from '../../../data/projects';
+import { UI, langPaths, to, type Lang } from '../../../data/site';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang }; const ar = lang === 'ar'; const t = UI[lang];
+const PROJECTS = projectsFor(lang);
+const crumbs = [{ name: t.home, path: '/' }, { name: t.work, path: '/work/' }];
+const url = (s: string) => new URL(to(lang, `/work/${s}/`), Astro.site).href;
+---
+<Base lang={lang} path="/work/" crumbs={crumbs}
+  title={ar ? 'من أعمالنا: مواقع ومتاجر إلكترونية | الجبالي ديف' : 'Selected Work: Websites and Online Stores | ElGebaly Dev'}
+  desc={ar ? 'مختارات من شغل الجبالي ديف: متاجر إلكترونية ومواقع شركات ومنصات لعملاء في مصر والكويت. افتح أي مشروع وجربه بنفسك.' : 'Selected work by ElGebaly Dev: online stores, business websites and platforms for clients in Egypt and Kuwait. Open any of them and try it.'}
+  schema={[{ '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(p.slug), name: p.name })) }]}>
+  <PageHead lang={lang} crumbs={crumbs} title={ar ? 'مختارات من شغلنا' : 'Selected work'} lead={ar ? 'متاجر ومواقع شركات ومنصات، شغالة أونلاين دلوقتي. هتلاقي مع كل واحد شرح اللي اتعمل وليه، ولينك تفتحه بنفسك.' : 'Stores, business websites and platforms, live right now. Each one explains what was built and why, with a link to open it.'} />
+  <section class="sec"><div class="wrap grid">{PROJECTS.map((p) => <Card lang={lang} p={p} />)}</div></section>
+  <Cta lang={lang} />
+</Base>

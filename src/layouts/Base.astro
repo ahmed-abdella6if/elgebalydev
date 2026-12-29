@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import arFont from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import laFont from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import logo from '../assets/brand/logo_light.png';
+import WaIcon from '../components/WaIcon.astro';
+import { SITE, UI, to, wa, type Lang } from '../data/site';
+import { SERVICES } from '../data/services';
+
+interface Props { lang: Lang; title: string; desc: string; path: string; schema?: object[]; crumbs?: { name: string; path: string }[]; image?: string; type?: string; arOnly?: boolean; noindex?: boolean }
+const { lang, title, desc, path, schema = [], crumbs, image = '/og.png', type = 'website', arOnly, noindex } = Astro.props;
+const t = UI[lang];
+const gsv = import.meta.env.GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const id = abs('/#business');
+const business = {
+  '@type': 'ProfessionalService', '@id': id, name: SITE.name, alternateName: [SITE.nameAr, 'Elgebaly Dev'], url: abs('/'),
+  logo: abs('/logo.png'), image: abs('/og.png'), email: SITE.email, telephone: SITE.phone,
+  description: UI[lang].footer,
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street[lang], addressLocality: lang === 'ar' ? 'الإسكندرية' : 'Alexandria', addressRegion: lang === 'ar' ? 'سموحة' : 'Smouha', addressCountry: 'EG' },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng }, hasMap: SITE.map, areaServed: [{ '@type': 'City', name: 'Alexandria' }, { '@type': 'Country', name: 'Egypt' }],
+  sameAs: [SITE.instagram, SITE.facebook],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: t.services, itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name[lang], url: abs(to(lang, `/services/${s.slug}/`)) } })) },
+};
+const graph = [business, { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: SITE.name, alternateName: SITE.nameAr, inLanguage: ['ar', 'en'], publisher: { '@id': id } }, ...schema] as object[];
+if (crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(to(lang, c.path)) })) });
+const nav = [['/work/', t.work], ['/services/', t.services], ['/about/', t.about], ...(lang === 'ar' ? [['/blog/', t.blog]] : []), ['/contact/', t.contact]];
+const other = lang === 'ar' ? 'en' : 'ar';
+const otherHref = to(other, arOnly || noindex ? '/' : path);
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(to(lang, path))} />}
+    {!noindex && !arOnly && <>
+      <link rel="alternate" hreflang="ar" href={abs(path)} />
+      <link rel="alternate" hreflang="en" href={abs(to('en', path))} />
+      <link rel="alternate" hreflang="x-default" href={abs(path)} />
+    </>}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={abs(to(lang, path))} />
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1220" />
+    {gsv && <meta name="google-site-verification" content={gsv} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={lang === 'ar' ? arFont : laFont} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="hdr on-ink">
+      <div class="wrap">
+        <a class="logo" href={to(lang)} aria-label={`${SITE.name}, ${t.home}`}><Image src={logo} alt="" width={312} loading="eager" /></a>
+        <nav class="nav" aria-label={t.menu}>
+          {nav.map(([h, l]) => <a href={to(lang, h)} aria-current={path.startsWith(h) ? 'page' : undefined}>{l}</a>)}
+        </nav>
+        <a class="lang" href={otherHref} lang={other} hreflang={other}>{t.other}</a>
+        <a class="btn" href={to(lang, '/contact/')}>{t.quote}</a>
+        <details class="mnav">
+          <summary>{t.menu}</summary>
+          <div>
+            {nav.map(([h, l]) => <a href={to(lang, h)}>{l}</a>)}
+            <a href={otherHref} lang={other} hreflang={other}>{t.other}</a>
+            <a class="btn" href={to(lang, '/contact/')}>{t.quote}</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="ftr on-ink">
+      <div class="wrap">
+        <div>
+          <a class="logo" href={to(lang)} aria-label={SITE.name}><Image src={logo} alt="" width={340} /></a>
+          <p style="margin-block-start:16px;max-width:38ch">{t.footer}</p>
+        </div>
+        <div><h2>{t.services}</h2><ul>{SERVICES.map((s) => <li><a href={to(lang, `/services/${s.slug}/`)}>{s.name[lang]}</a></li>)}</ul></div>
+        <div><h2>{SITE[lang === 'ar' ? 'nameAr' : 'name']}</h2><ul>{nav.filter(([h]) => h !== '/services/').map(([h, l]) => <li><a href={to(lang, h)}>{l}</a></li>)}</ul></div>
+        <address>
+          <h2>{t.contact}</h2>
+          <a href={SITE.map} target="_blank" rel="noopener"><span>{SITE.street[lang]}<br />{SITE.area[lang]}<br /><bdi dir="ltr">{SITE.geoLabel}</bdi></span></a><br />
+          <a href={`tel:${SITE.phone}`}><bdi dir="ltr">{SITE.phoneLabel}</bdi></a><br />
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+          <a href={SITE.instagram} target="_blank" rel="noopener" style="margin-inline-end:18px">Instagram</a>
+          <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>
+        </address>
+      </div>
+    </footer>
+    <a class="fab" href={wa(t.waHello)} target="_blank" rel="noopener" aria-label={t.whatsapp}><WaIcon /></a>
+  </body>
+</html>

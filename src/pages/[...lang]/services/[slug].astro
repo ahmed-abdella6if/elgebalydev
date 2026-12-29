@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Card from '../../../components/Card.astro';
+import Faq from '../../../components/Faq.astro';
+import Cta from '../../../components/Cta.astro';
+import { SERVICES, type Service } from '../../../data/services';
+import { projectsFor } from '../../../data/projects';
+import { SITE, UI, langPaths, to, wa, type Lang } from '../../../data/site';
+export const getStaticPaths = () => langPaths().flatMap((l) => SERVICES.map((s) => ({ params: { ...l.params, slug: s.slug }, props: { ...l.props, s } })));
+const { lang, s } = Astro.props as { lang: Lang; s: Service }; const ar = lang === 'ar'; const t = UI[lang];
+const path = `/services/${s.slug}/`;
+const crumbs = [{ name: t.home, path: '/' }, { name: t.services, path: '/services/' }, { name: s.name[lang], path }];
+const H1: Record<string, { ar: string; en: string }> = {
+  'ecommerce-website': { ar: 'تصميم متجر إلكتروني يسهّل على عميلك الشراء', en: 'Online stores that make buying easy' },
+  'business-website': { ar: 'تصميم موقع شركة يوضح خبرتك من أول شاشة', en: 'Business websites that show your experience at first sight' },
+  'landing-page': { ar: 'تصميم Landing page تكمل اللي إعلانك بدأه', en: 'Landing pages that finish what your ad started' },
+  'website-redesign': { ar: 'إعادة تصميم موقعك من غير ما تبدأ من الصفر', en: 'Redesign your website without starting from zero' },
+};
+const work = projectsFor(lang).filter((p) => p.kind === s.kind).slice(0, 6);
+const others = SERVICES.filter((x) => x !== s);
+---
+<Base lang={lang} path={path} crumbs={crumbs} title={s.title[lang]} desc={s.desc[lang]}
+  schema={[{ '@type': 'Service', name: s.name[lang], serviceType: s.name.en, description: s.desc[lang], url: new URL(to(lang, path), Astro.site).href, provider: { '@id': new URL('/#business', Astro.site).href }, areaServed: { '@type': 'Country', name: 'Egypt' } }]}>
+  <PageHead lang={lang} crumbs={crumbs} title={H1[s.slug][lang]} lead={s.lead[lang]}>
+    <a class="btn" href={wa(ar ? `أهلًا ${SITE.nameAr}، عايز عرض سعر: ${s.name.ar}.` : `Hello ${SITE.name}, I would like a quote: ${s.name.en}.`)} target="_blank" rel="noopener">{t.quote}</a>
+  </PageHead>
+  <section class="sec white"><div class="wrap split">
+    <h2 class="h2">{ar ? 'بتستلم إيه' : 'What you get'}</h2>
+    <ul class="rows">{s.includes.map((x) => <li><h3 class="h3">{x.t[lang]}</h3><p>{x.d[lang]}</p></li>)}</ul>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="note"><div><h2>{ar ? 'مناسب لمين؟' : 'Who is it for?'}</h2><p>{s.fit[lang]}</p></div><div><h2>{ar ? 'بياخد وقت قد إيه؟' : 'How long does it take?'}</h2><p>{s.time[lang]}</p></div></div>
+    {work.length > 0 && <div style="margin-block-start:var(--sec)"><div class="head"><h2 class="h2">{ar ? 'من شغلنا' : 'From our work'}</h2></div><div class="grid">{work.map((p) => <Card lang={lang} p={p} tag="h3" />)}</div></div>}
+  </div></section>
+  <section class="sec white"><div class="wrap split">
+    <h2 class="h2">{ar ? 'أسئلة عن الخدمة' : 'Questions about this service'}</h2>
+    <div><Faq lang={lang} items={s.faqs} />
+      <p style="margin-block-start:36px" class="muted">{ar ? 'خدمات تانية: ' : 'Other services: '}{others.map((o, i) => <>{i > 0 && (ar ? '، ' : ', ')}<a href={to(lang, `/services/${o.slug}/`)}>{o.name[lang]}</a></>)}</p></div>
+  </div></section>
+  <Cta lang={lang} />
+</Base>

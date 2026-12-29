@@ -1,0 +1,19 @@
+{
+  "name": "elgebalydev",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "pull": "node scripts/pull.mjs",
+    "dev": "node scripts/pull.mjs && astro dev",
+    "build": "node scripts/pull.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/alexandria": "^6.0.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.3.8",
+    "sharp": "^0.35.6"
+  }
+}

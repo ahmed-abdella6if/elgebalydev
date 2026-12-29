@@ -1,0 +1,52 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Card from '../../../components/Card.astro';
+import Cta from '../../../components/Cta.astro';
+import { PROJECTS, KINDS, inLang, projectsFor, type Project } from '../../../data/projects';
+import { shot } from '../../../data/images';
+import { UI, langPaths, type Lang } from '../../../data/site';
+export const getStaticPaths = () => langPaths().flatMap((l) => projectsFor(l.props.lang).map((p) => ({ params: { ...l.params, slug: p.slug }, props: { ...l.props, p } })));
+const { lang, p } = Astro.props as { lang: Lang; p: Project }; const ar = lang === 'ar'; const t = UI[lang];
+const path = `/work/${p.slug}/`;
+const crumbs = [{ name: t.home, path: '/' }, { name: t.work, path: '/work/' }, { name: p.name, path }];
+const all = projectsFor(lang);
+const at = all.findIndex((x) => x.slug === p.slug);
+const next = [...all.slice(at + 1), ...all.slice(0, at)].slice(0, 2);
+const og = await getImage({ src: shot(p.img, 'd'), width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
+const inner = shot(p.img, 'i');
+const caption = p.inner?.[lang] || (ar ? 'صفحة من جوه الويب سايت' : 'A page from the site');
+const full = `${p.name}${ar ? '، ' : ', '}${p.sector[lang]}`;
+const title = `${full.length > 45 ? p.name : full} | ${ar ? 'أعمال الجبالي ديف' : 'ElGebaly Dev Work'}`;
+---
+<Base lang={lang} arOnly={!inLang(p, 'en')} path={path} crumbs={crumbs} image={og.src}
+  title={title}
+  desc={`${p.line[lang]} ${ar ? 'من تصميم وبرمجة الجبالي ديف. شوف التفاصيل وافتح الويب سايت.' : 'Designed and built by ElGebaly Dev. See the details and open the site.'}`}
+  schema={[{ '@type': 'CreativeWork', name: p.name, about: p.sector[lang], description: p.intro[lang], url: p.url, image: new URL(og.src, Astro.site).href, creator: { '@id': new URL('/#business', Astro.site).href } }]}>
+  <PageHead lang={lang} crumbs={crumbs} title={p.name} lead={p.line[lang]}>
+    <dl class="meta">
+      <div><dt>{ar ? 'النوع' : 'Type'}</dt><dd>{KINDS[p.kind][lang]}</dd></div>
+      <div><dt>{ar ? 'المجال' : 'Field'}</dt><dd>{p.sector[lang]}</dd></div>
+    </dl>
+    <a class="btn" href={p.url} target="_blank" rel="noopener">{t.visit}</a>
+  </PageHead>
+  <section class="sec white" style={`--tint:${p.tint}`}>
+    <div class="wrap">
+      <p class="lead" style="margin-block-end:clamp(32px,4vw,56px);color:var(--text)">{p.intro[lang]}</p>
+      <div class="shots">
+        <figure><div class="wide"><Image src={shot(p.img, 'd')} alt={ar ? `الصفحة الرئيسية لـ ${p.name} على الكمبيوتر` : `${p.name} homepage on desktop`} widths={[480, 800, 1200, 1440]} sizes="(min-width:1360px) 1090px, 86vw" loading="eager" fetchpriority="high" quality={78} /></div></figure>
+        <div class:list={['shots', { pair: inner }]}>
+          {inner && <figure><div class="wide"><Image src={inner} alt={`${caption}${ar ? ' في ' : ', '}${p.name}`} widths={[480, 800, 1200]} sizes="(min-width:900px) 55vw, 86vw" quality={76} /></div><figcaption>{caption}</figcaption></figure>}
+          <figure><div class="tall"><Image src={shot(p.img, 'm')} alt={ar ? `${p.name} على الموبايل` : `${p.name} on mobile`} widths={[280, 560]} sizes="280px" quality={76} /></div><figcaption>{ar ? 'على الموبايل' : 'On mobile'}</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  {p.points.length > 0 && <section class="sec"><div class="wrap split">
+    <h2 class="h2">{ar ? 'اتعمل إيه، وليه' : 'What was built, and why'}</h2>
+    <ul class="rows">{p.points.map((x) => <li><h3 class="h3">{x.t[lang]}</h3><p>{x.d[lang]}</p></li>)}</ul>
+  </div></section>}
+  {next.length > 0 && <section class="sec white"><div class="wrap"><div class="head"><h2 class="h2">{ar ? 'مشاريع تانية' : 'More projects'}</h2></div><div class="grid">{next.map((n) => <Card lang={lang} p={n} tag="h3" />)}</div></div></section>}
+  <Cta lang={lang} />
+</Base>

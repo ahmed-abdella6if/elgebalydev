@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { STEPS } from '../../data/services';
+import { SITE, UI, langPaths, type Lang } from '../../data/site';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang }; const ar = lang === 'ar'; const t = UI[lang];
+const crumbs = [{ name: t.home, path: '/' }, { name: t.about, path: '/about/' }];
+const rules = ar ? [
+  ['البساطة قبل الشكل', 'لو الديزاين حلو والتعامل صعب، العميل هيمشي. بنبدأ بالخطوات اللي هيعملها، وبعدين الشكل.'],
+  ['الموبايل الأول', 'أغلب زوارك هييجوا من إعلان أو لينك على الموبايل، فبنصمم ونختبر عليه قبل الكمبيوتر.'],
+  ['كلام صادق', 'مش بنكتب أرقام أو آراء عملاء مش حقيقية. الثقة اللي بتتبني على حاجة غلط بتروح بسرعة.'],
+  ['ويب سايت تقدر تديره', 'بنشرحلك لوحة التحكم، عشان تغير سعر أو تضيف منتج من غير ما تستنى حد.'],
+] : [
+  ['Simplicity before looks', 'If a design is beautiful but hard to use, customers leave. We start with the steps they take, then the look.'],
+  ['Mobile first', 'Most of your visitors will come from an ad or a link on their phone, so we design and test there before desktop.'],
+  ['Honest words', 'We don’t write invented numbers or reviews. Trust built on something false goes quickly.'],
+  ['A site you can run', 'We show you the dashboard, so you can change a price or add a product without waiting for anyone.'],
+];
+---
+<Base lang={lang} path="/about/" crumbs={crumbs}
+  title={ar ? 'مين الجبالي ديف؟ تصميم مواقع من سموحة، الإسكندرية' : 'About ElGebaly Dev: Web Design in Smouha, Alexandria'}
+  desc={ar ? 'الجبالي ديف بتصمم وتبرمج مواقع ومتاجر إلكترونية من سموحة في الإسكندرية. اعرف بنشتغل إزاي وإيه اللي بيهمنا في كل مشروع.' : 'ElGebaly Dev designs and builds websites and online stores from Smouha, Alexandria. See how we work and what matters to us in every project.'}>
+  <PageHead lang={lang} crumbs={crumbs} title={ar ? 'بنعمل ويب سايت بيشتغل لصالح البيزنس' : 'We build websites that work for the business'} lead={ar ? 'الجبالي ديف مقرها سموحة في الإسكندرية. بنصمم ونبرمج مواقع شركات ومتاجر إلكترونية، وبنفكر فيها من ناحية البيع والتسويق مش الكود بس.' : 'ElGebaly Dev is based in Smouha, Alexandria. We design and build business websites and online stores, thinking about sales and marketing as well as code.'} />
+  <section class="sec white"><div class="wrap split"><h2 class="h2">{ar ? 'اللي بنمشي عليه' : 'What we stick to'}</h2><ul class="rows">{rules.map(([a, b]) => <li><h3 class="h3">{a}</h3><p>{b}</p></li>)}</ul></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2 class="h2">{ar ? 'بنشتغل إزاي' : 'How we work'}</h2></div><ol class="steps">{STEPS.map((s) => <li><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol></div></section>
+  <section class="sec white"><div class="wrap split"><h2 class="h2">{ar ? 'مكاننا' : 'Where we are'}</h2><div><p class="lead">{SITE.street[lang]}{ar ? '، ' : ', '}{SITE.area[lang]}<br /><bdi dir="ltr">{SITE.geoLabel}</bdi></p><p style="margin-block-start:18px"><a class="btn ghost" href={SITE.map} target="_blank" rel="noopener">{ar ? 'افتح على Google Maps' : 'Open in Google Maps'}</a></p></div></div></section>
+  <Cta lang={lang} />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { UI, langPaths, type Lang } from '../../data/site';
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang }; const ar = lang === 'ar'; const t = UI[lang];
+---
+<Base lang={lang} path="/contact/" crumbs={[{ name: t.home, path: '/' }, { name: t.contact, path: '/contact/' }]}
+  title={ar ? 'اطلب عرض سعر لتصميم موقعك | الجبالي ديف، الإسكندرية' : 'Request a Website Quote | ElGebaly Dev, Alexandria'}
+  desc={ar ? 'تواصل مع الجبالي ديف على واتساب أو التليفون واطلب عرض سعر لتصميم موقعك أو متجرك. شارع مصطفى كامل، سموحة، الإسكندرية.' : 'Contact ElGebaly Dev on WhatsApp or by phone and request a quote for your website or store. Mostafa Kamel St., Smouha, Alexandria.'}>
+  <Contact lang={lang} tag="h1" />
+</Base>
