@@ -21,7 +21,7 @@ const business = {
   address: { '@type': 'PostalAddress', streetAddress: SITE.street[lang], addressLocality: lang === 'ar' ? 'الإسكندرية' : 'Alexandria', addressRegion: lang === 'ar' ? 'سموحة' : 'Smouha', addressCountry: 'EG' },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng }, hasMap: SITE.map, areaServed: [{ '@type': 'City', name: 'Alexandria' }, { '@type': 'Country', name: 'Egypt' }],
   founder: { '@type': 'Person', '@id': abs('/#founder'), name: SITE.founder[lang], alternateName: SITE.founder[lang === 'ar' ? 'en' : 'ar'], jobTitle: lang === 'ar' ? 'مؤسس الجبالي ديف ومطوّر مواقع' : 'Founder and Web Developer', url: abs(to(lang, '/about/')), worksFor: { '@id': id } },
-  sameAs: [SITE.instagram, SITE.facebook],
+  sameAs: [SITE.instagram, SITE.facebook, SITE.tiktok],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: t.services, itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name[lang], url: abs(to(lang, `/services/${s.slug}/`)) } })) },
 };
 const graph = [business, { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: SITE.name, alternateName: SITE.nameAr, inLanguage: ['ar', 'en'], publisher: { '@id': id } }, ...schema] as object[];
@@ -94,7 +94,8 @@ const otherHref = to(other, arOnly || noindex ? '/' : path);
           <a href={`tel:${SITE.phone}`}><bdi dir="ltr">{SITE.phoneLabel}</bdi></a><br />
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
           <a href={SITE.instagram} target="_blank" rel="noopener" style="margin-inline-end:18px">Instagram</a>
-          <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>
+          <a href={SITE.facebook} target="_blank" rel="noopener" style="margin-inline-end:18px">Facebook</a>
+          <a href={SITE.tiktok} target="_blank" rel="noopener">TikTok</a>
         </address>
       </div>
     </footer>

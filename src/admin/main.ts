@@ -316,6 +316,7 @@ function start(url: string, key: string) {
     app.innerHTML = `<form><div class="titlebar"><h1>بيانات التواصل</h1></div><section class="panel"><div class="two">
       ${f('phone', 'رقم التليفون', c.phoneLabel, true, 'tel')}${f('whatsapp', 'رقم الواتساب', '+' + c.whatsapp, true, 'tel')}${f('email', 'الإيميل', c.email, true, 'email')}<span></span>
       ${f('instagram', 'لينك إنستجرام', c.instagram, true, 'url')}${f('facebook', 'لينك فيسبوك', c.facebook, true, 'url')}
+      ${f('tiktok', 'لينك تيك توك', c.tiktok, true, 'url')}<span></span>
       ${f('street.ar', 'الشارع بالعربي', c.street.ar, false)}${f('street.en', 'الشارع بالإنجليزي', c.street.en)}
       ${f('area.ar', 'المنطقة والمدينة بالعربي', c.area.ar, false)}${f('area.en', 'المنطقة والمدينة بالإنجليزي', c.area.en)}
       ${f('geo', 'إحداثيات المكان على الخريطة', c.geo)}</div>
@@ -327,12 +328,12 @@ function start(url: string, key: string) {
       e.preventDefault(); const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
       const phone = intl(v('phone')), whatsapp = intl(v('whatsapp'));
       if (!phone || !whatsapp) return toast('راجع رقم التليفون والواتساب. اكتبهم زي 01090843174 أو بكود الدولة.', true);
-      if (![v('instagram'), v('facebook')].every((x) => /^https?:\/\//.test(x))) return toast('لينكات السوشيال لازم تبدأ بـ https://', true);
+      if (![v('instagram'), v('facebook'), v('tiktok')].every((x) => /^https?:\/\//.test(x))) return toast('لينكات السوشيال لازم تبدأ بـ https://', true);
       const geo = v('geo').split(',').map((x) => x.trim());
       if (geo.length !== 2 || !geo.every((x) => /^-?\d+(\.\d+)?$/.test(x)) || Math.abs(+geo[0]) > 90 || Math.abs(+geo[1]) > 180) return toast('راجع الإحداثيات. اكتبها زي 31.2157, 29.9404', true);
       const label = /^201\d{9}$/.test(phone) ? phone.slice(1).replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3') : '+' + phone;
       try {
-        await must(db.from('settings').update({ contact: { phone: '+' + phone, phoneLabel: label, whatsapp, email: v('email'), instagram: v('instagram'), facebook: v('facebook'), street: { ar: v('street.ar'), en: v('street.en') }, area: { ar: v('area.ar'), en: v('area.en') }, geo: geo.join(',') } }).eq('id', 1));
+        await must(db.from('settings').update({ contact: { phone: '+' + phone, phoneLabel: label, whatsapp, email: v('email'), instagram: v('instagram'), facebook: v('facebook'), tiktok: v('tiktok'), street: { ar: v('street.ar'), en: v('street.en') }, area: { ar: v('area.ar'), en: v('area.en') }, geo: geo.join(',') } }).eq('id', 1));
         dirty = false; toast('اتحفظ. دوس "انشر التعديلات" عشان يظهر على الموقع.'); await route();
       } catch (err: any) { toast(explain(err), true); }
     };

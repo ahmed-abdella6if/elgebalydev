@@ -3,7 +3,7 @@ import content from '../generated/content.json';
 export type Lang = 'ar' | 'en';
 export type T = { ar: string; en: string };
 
-interface Contact { email: string; phone: string; phoneLabel: string; whatsapp: string; instagram: string; facebook: string; street: T; area: T; geo: string }
+interface Contact { email: string; phone: string; phoneLabel: string; whatsapp: string; instagram: string; facebook: string; tiktok: string; street: T; area: T; geo: string }
 const contact = content.contact as Contact;
 const [lat, lng] = contact.geo.split(',').map(Number);
 
